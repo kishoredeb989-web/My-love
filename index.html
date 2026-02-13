@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kishore ❤️ Ardha</title>
+
+<style>
+body{
+margin:0;
+background:linear-gradient(to bottom,#000010,#1a001a,#000);
+color:white;
+font-family:'Segoe UI',sans-serif;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* Stars */
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+color:#ff2e63;
+animation:float 8s linear infinite;
+opacity:0.6;
+}
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* Names */
+.names{
+font-size:42px;
+margin-top:40px;
+animation:glow 3s infinite alternate;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px pink;}
+to{text-shadow:0 0 30px hotpink;}
+}
+
+/* Sections */
+section{
+max-width:800px;
+margin:60px auto;
+padding:20px;
+animation:fadeIn 2s ease;
+}
+
+h2{
+color:#ff9acb;
+margin-bottom:20px;
+}
+
+p{
+line-height:1.8;
+font-size:18px;
+}
+
+/* Timeline */
+.event{
+margin-bottom:40px;
+padding:20px;
+background:rgba(255,255,255,0.05);
+border-left:3px solid #ff2e63;
+border-radius:10px;
+transition:0.4s;
+}
+.event:hover{
+transform:translateY(-5px);
+background:rgba(255,255,255,0.08);
+}
+.event h3{
+color:#ff7eb3;
+}
+
+/* Proposal */
+@keyframes spin{
+0%{transform:rotateY(0deg);}
+100%{transform:rotateY(360deg);}
+}
+
+button{
+padding:12px 20px;
+margin:20px;
+border:none;
+border-radius:25px;
+background:#ff2e63;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{
+transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+#fireCanvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:9999;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="names">Kishore ❤️ Ardha</h1>
+
+<p>💞 Together Since: 9 January 2026</p>
+<p id="days"></p>
+
+<section>
+<h2>My Valentine Message</h2>
+<p>
+Ardha, you are not just someone I love… you are someone I choose, every single day. 
+You mean peace to my chaos, warmth to my coldest nights, and light to the parts of me that once felt lost. 
+Loving you doesn’t feel temporary or fragile — it feels steady, deep, and real. 
+When I imagine my future, your smile is there. 
+When I pray for happiness, your name is in it. 
+You are not just my Valentine for a day… you are my heart’s favorite person, my safe place, my forever feeling. 
+If love had a face, it would look like you. 💖
+</p>
+</section>
+
+<section>
+<h2>Our Valentine Week</h2>
+
+<div class="event">
+<h3>🌹 Rose Day – “You Are My Bloom”</h3>
+<p>Just like a rose carries beauty and fragrance together, you carry grace and warmth in your soul. You make my life bloom.</p>
+</div>
+
+<div class="event">
+<h3>💍 Propose Day – “I Choose You”</h3>
+<p>In every version of my life, I would still walk toward you. You are my decision, not just my emotion.</p>
+</div>
+
+<div class="event">
+<h3>🍫 Chocolate Day – “Sweeter Than Sweet”</h3>
+<p>No sweetness in this world matches the happiness you bring into my soul.</p>
+</div>
+
+<div class="event">
+<h3>🧸 Teddy Day – “My Softest Comfort”</h3>
+<p>You are the hug I look for after every tiring day.</p>
+</div>
+
+<div class="event">
+<h3>🤝 Promise Day – “My Steady Heart”</h3>
+<p>I promise to love you intentionally, especially when it’s hard.</p>
+</div>
+
+<div class="event">
+<h3>🤗 Hug Day – “Stay Right Here”</h3>
+<p>You are safe with me. Always.</p>
+</div>
+
+<div class="event">
+<h3>💋 Kiss Day – “Softest Forever”</h3>
+<p>My love for you is deep, respectful, and only yours.</p>
+</div>
+
+<div class="event">
+<h3>❤️ Valentine’s Day – “My Heart’s Home”</h3>
+<p>You are not just my Valentine… you are my forever.</p>
+</div>
+
+</section>
+
+<button onclick="startProposal()">Open Something Special 💍</button>
+
+<div id="proposalContainer" style="position:relative;height:400px;overflow:hidden;margin-top:60px;display:none;">
+
+<h2 id="proposalText" style="opacity:0;transition:opacity 2s;color:#ff9acb;font-size:32px;">
+Ardha…
+</h2>
+
+<p id="proposalSubText" style="opacity:0;transition:opacity 2s 1s;max-width:600px;margin:20px auto;font-size:20px;">
+I don’t just want moments with you. I want mornings. I want ordinary days. I want forever.
+</p>
+
+<div id="ring" style="position:absolute;bottom:-150px;left:50%;transform:translateX(-50%);font-size:80px;transition:bottom 4s ease-out;">
+💍
+</div>
+
+<p id="finalQuestion" style="opacity:0;transition:opacity 2s 4s;font-size:22px;margin-top:40px;">
+Will you keep choosing me the way I choose you?
+</p>
+
+</div>
+
+<canvas id="fireCanvas"></canvas>
+
+<script>
+
+/* Days Counter */
+let start=new Date("January 9, 2026");
+let now=new Date();
+let diff=Math.floor((now-start)/(1000*60*60*24));
+document.getElementById("days").innerHTML="Days Together: "+diff+" ❤️";
+
+/* Stars */
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+
+/* Floating hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*18+12+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+},1000);
+
+/* Fireworks */
+const canvas=document.getElementById("fireCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+
+function randomColor(){
+const colors=["#ff2e63","#ff9acb","#ffffff","#ffd700","#00ffff"];
+return colors[Math.floor(Math.random()*colors.length)];
+}
+
+function explode(x,y,color){
+for(let i=0;i<100;i++){
+particles.push({
+x:x,y:y,
+angle:Math.random()*2*Math.PI,
+speed:Math.random()*6+2,
+alpha:1,
+color:color
+});
+}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+p.x+=Math.cos(p.angle)*p.speed;
+p.y+=Math.sin(p.angle)*p.speed;
+p.alpha-=0.015;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,2,0,Math.PI*2);
+ctx.fillStyle=`rgba(${hexToRgb(p.color)},${p.alpha})`;
+ctx.fill();
+
+if(p.alpha<=0){particles.splice(index,1);}
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+
+function hexToRgb(hex){
+let bigint=parseInt(hex.replace("#",""),16);
+let r=(bigint>>16)&255;
+let g=(bigint>>8)&255;
+let b=bigint&255;
+return r+","+g+","+b;
+}
+
+function formName(text){
+ctx.font="bold 80px Arial";
+ctx.textAlign="center";
+ctx.fillStyle="white";
+ctx.fillText(text,canvas.width/2,canvas.height/3);
+
+let imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
+
+for(let y=0;y<canvas.height;y+=6){
+for(let x=0;x<canvas.width;x+=6){
+let index=(y*canvas.width+x)*4;
+if(imageData.data[index+3]>128){
+explode(x,y,randomColor());
+}
+}
+}
+
+setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),300);
+}
+
+/* Proposal */
+function startProposal(){
+
+let container=document.getElementById("proposalContainer");
+let ring=document.getElementById("ring");
+let text=document.getElementById("proposalText");
+let subText=document.getElementById("proposalSubText");
+let question=document.getElementById("finalQuestion");
+
+container.style.display="block";
+
+setTimeout(()=>text.style.opacity="1",500);
+setTimeout(()=>subText.style.opacity="1",1500);
+setTimeout(()=>ring.style.bottom="120px",2000);
+setTimeout(()=>question.style.opacity="1",4000);
+setTimeout(()=>formName("ARDHA"),5000);
+}
+
+</script>
+
+</body>
+</html>
